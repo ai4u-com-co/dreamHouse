@@ -1,10 +1,13 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
   "framework": "nextjs",
   "buildCommand": "npm run build",
   "installCommand": "npm install",
   "cleanUrls": true,
-  "regions": ["sfo1"],
+  "regions": [
+    "sfo1"
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -23,5 +26,6 @@
         }
       ]
     }
-  ]
+  ],
+  "ignoreCommand": "echo \"ignore-step ref=$VERCEL_GIT_COMMIT_REF env=$VERCEL_ENV\"; case \"$VERCEL_GIT_COMMIT_REF\" in main|master|\"\") exit 1;; esac; [ \"$VERCEL_ENV\" = production ] && exit 1; exit 0"
 }
